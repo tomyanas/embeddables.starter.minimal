@@ -62,6 +62,24 @@ pages:
     path: /gracias
     type: landing
     app: app
+journeys:
+  - name: 'Quiz Gatito: Bienvenida → Gracias'
+    description: Linear quiz funnel for adopting a cat — same page order as the legacy Experiences funnel.
+    steps:
+      - event: 'page:viewed'
+        page_key: bienvenida
+      - event: 'page:viewed'
+        page_key: energia
+      - event: 'page:viewed'
+        page_key: hogar
+      - event: 'page:viewed'
+        page_key: compania
+      - event: 'page:viewed'
+        page_key: match
+      - event: 'page:viewed'
+        page_key: reserva
+      - event: 'page:viewed'
+        page_key: gracias
 # Embeddables Hosting builds and deploys these apps on every push. `pnpm build` writes both
 # folders; see "Build output" in AGENTS.md.
 hosting:
