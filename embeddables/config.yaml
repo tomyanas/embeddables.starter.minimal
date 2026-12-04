@@ -63,7 +63,7 @@ pages:
     type: landing
     app: app
 journeys:
-  - name: 'Quiz Gatito: Bienvenida → Gracias'
+  - name: 'Journey Gatito: Bienvenida → Gracias'
     description: Linear quiz funnel for adopting a cat — same page order as the legacy Experiences funnel.
     steps:
       - event: 'page:viewed'
