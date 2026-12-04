@@ -80,6 +80,19 @@ journeys:
         page_key: reserva
       - event: 'page:viewed'
         page_key: gracias
+  - name: 'Journey Gatito completo: Bienvenida → Gracias'
+    description: Shorter alternate path for multi-journey testing — reordered steps, no descanso or reserva.
+    steps:
+      - event: 'page:viewed'
+        page_key: bienvenida
+      - event: 'page:viewed'
+        page_key: hogar
+      - event: 'page:viewed'
+        page_key: energia
+      - event: 'page:viewed'
+        page_key: match
+      - event: 'page:viewed'
+        page_key: gracias
 # Embeddables Hosting builds and deploys these apps on every push. `pnpm build` writes both
 # folders; see "Build output" in AGENTS.md.
 hosting:
