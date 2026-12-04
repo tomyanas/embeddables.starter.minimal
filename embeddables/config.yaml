@@ -81,24 +81,16 @@ journeys:
       - event: 'page:viewed'
         page_key: gracias
   - name: 'Journey Gatito completo: Bienvenida → Gracias'
-    description: Full quiz funnel including descanso pages — matches the in-app navigation order.
+    description: Shorter alternate path for multi-journey testing — reordered steps, no descanso or reserva.
     steps:
       - event: 'page:viewed'
         page_key: bienvenida
       - event: 'page:viewed'
-        page_key: energia
-      - event: 'page:viewed'
-        page_key: descanso-rutina
-      - event: 'page:viewed'
         page_key: hogar
       - event: 'page:viewed'
-        page_key: compania
-      - event: 'page:viewed'
-        page_key: descanso-casa
+        page_key: energia
       - event: 'page:viewed'
         page_key: match
-      - event: 'page:viewed'
-        page_key: reserva
       - event: 'page:viewed'
         page_key: gracias
 # Embeddables Hosting builds and deploys these apps on every push. `pnpm build` writes both
