@@ -1,4 +1,4 @@
-# Casa Mishi
+# Casa Mishi 
 
 A kitten-match funnel on the Embeddables minimal starter. Seven declared pages
 live in `embeddables/config.yaml` (`bienvenida` through `gracias`). `?force_page=`
