@@ -93,6 +93,19 @@ journeys:
         page_key: match
       - event: 'page:viewed'
         page_key: gracias
+  - name: 'Journey Gatito: Bienvenida → Reserva → Energía → Hogar → Gracias'
+    description: Ruta personalizada — bienvenida, reserva, quiz energía y hogar, cierre en gracias.
+    steps:
+      - event: 'page:viewed'
+        page_key: bienvenida
+      - event: 'page:viewed'
+        page_key: reserva
+      - event: 'page:viewed'
+        page_key: energia
+      - event: 'page:viewed'
+        page_key: hogar
+      - event: 'page:viewed'
+        page_key: gracias
 # Embeddables Hosting builds and deploys these apps on every push. `pnpm build` writes both
 # folders; see "Build output" in AGENTS.md.
 hosting:
