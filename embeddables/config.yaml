@@ -100,3 +100,5 @@ hosting:
     - slug: app
       server: dist/app
       client: dist/client
+      install: pnpm install
+      dev: pnpm dev
