@@ -29,3 +29,4 @@ jobs:
       - uses: heysavvy/embeddables-actions/embeddables-deploy@main
         with:
           deploy-key: ${{ secrets.EMBEDDABLES_DEPLOY_KEY }}
+          build: 'true'
