@@ -5,13 +5,16 @@ import { embeddablesConfig, modules, publishableKey } from '@/embeddables.ts'
 import { ForcePage } from '@/ForcePage.tsx'
 import {
   CompaniaPage,
+  ContactoHumanoPage,
   DescansoCasaPage,
   DescansoRutinaPage,
   EnergiaPage,
   GraciasPage,
   HogarPage,
   MatchPage,
+  NoElegiblePage,
   ReservaPage,
+  SalidaPage,
   WelcomePage,
 } from '@/funnel/screens.tsx'
 
@@ -33,6 +36,9 @@ export default function App() {
         <Route path="match" element={<MatchPage />} />
         <Route path="reserva" element={<ReservaPage />} />
         <Route path="gracias" element={<GraciasPage />} />
+        <Route path="no-elegible" element={<NoElegiblePage />} />
+        <Route path="contacto" element={<ContactoHumanoPage />} />
+        <Route path="salida" element={<SalidaPage />} />
       </Routes>
     </EmbeddablesProvider>
   )
