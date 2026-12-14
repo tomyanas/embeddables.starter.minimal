@@ -17,47 +17,62 @@ const config = {
     {
       "id": "bienvenida",
       "path": "/",
-      "title": "Bienvenida"
+      "title": "Welcome - DEV-2917 test"
     },
     {
       "id": "energia",
       "path": "/quiz/energia",
-      "title": "Energía"
+      "title": "Energy"
     },
     {
       "id": "descanso-rutina",
       "path": "/quiz/descanso-rutina",
-      "title": "Descanso - Rutina"
+      "title": "Rest - Routine"
     },
     {
       "id": "hogar",
       "path": "/quiz/hogar",
-      "title": "Hogar"
+      "title": "Home"
     },
     {
       "id": "compania",
       "path": "/quiz/compania",
-      "title": "Compañía"
+      "title": "Company"
     },
     {
       "id": "descanso-casa",
       "path": "/quiz/descanso-casa",
-      "title": "Descanso - Casa"
+      "title": "Rest - At home"
     },
     {
       "id": "match",
       "path": "/match",
-      "title": "Tu gatito"
+      "title": "Your kitten"
     },
     {
       "id": "reserva",
       "path": "/reserva",
-      "title": "Reserva"
+      "title": "Booking"
     },
     {
       "id": "gracias",
       "path": "/gracias",
-      "title": "Gracias"
+      "title": "Thank you"
+    },
+    {
+      "id": "no-elegible",
+      "path": "/no-elegible",
+      "title": "Not eligible"
+    },
+    {
+      "id": "contacto-humano",
+      "path": "/contacto",
+      "title": "Talk to a person"
+    },
+    {
+      "id": "salida",
+      "path": "/salida",
+      "title": "Left without booking"
     }
   ]
 } as const;

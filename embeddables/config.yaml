@@ -18,50 +18,139 @@ enabledModules:
 record_session_replay: true
 pages:
   - id: bienvenida
-    title: Bienvenida - prueba DEV-2917
+    title: Welcome - DEV-2917 test
     path: /
     type: marketing
     app: app
   - id: energia
-    title: Energía
+    title: Energy
     path: /quiz/energia
     type: question
     app: app
   - id: descanso-rutina
-    title: Descanso - Rutina
+    title: Rest - Routine
     path: /quiz/descanso-rutina
     type: marketing
     app: app
   - id: hogar
-    title: Hogar
+    title: Home
     path: /quiz/hogar
     type: question
     app: app
   - id: compania
-    title: Compañía
+    title: Company
     path: /quiz/compania
     type: question
     app: app
   - id: descanso-casa
-    title: Descanso - Casa
+    title: Rest - At home
     path: /quiz/descanso-casa
     type: marketing
     app: app
   - id: match
-    title: Tu gatito
+    title: Your kitten
     path: /match
     type: pdp
     app: app
   - id: reserva
-    title: Reserva
+    title: Booking
     path: /reserva
     type: checkout
     app: app
   - id: gracias
-    title: Gracias
+    title: Thank you
     path: /gracias
     type: landing
     app: app
+  - id: no-elegible
+    title: Not eligible
+    path: /no-elegible
+    type: landing
+    app: app
+  - id: contacto-humano
+    title: Talk to a person
+    path: /contacto
+    type: landing
+    app: app
+  - id: salida
+    title: Left without booking
+    path: /salida
+    type: landing
+    app: app
+journeys:
+  - name: 'Non-linear kitten journey'
+    description: Quiz with an experiment fork, an optional skip, disqualification and a handoff to booking.
+    app: app
+    stages: [Quiz, Result]
+    entries:
+      - label: Landing
+        to: bienvenida
+      - label: Home campaign
+        to: hogar
+        entry_condition: utm_campaign starts with hogar_
+    steps:
+      - page_key: bienvenida
+        belongs_to_stage: Quiz
+      - branch:
+          experiment_key: '0f7d2907-0313-4583-a282-599d1fb55b59'
+          paths:
+            - experiment_variant: control
+              variant_weight: 50
+              steps:
+                - page_key: energia
+                  belongs_to_stage: Quiz
+                - page_key: hogar
+                  belongs_to_stage: Quiz
+            - experiment_variant: descanso
+              variant_weight: 50
+              steps:
+                - page_key: descanso-rutina
+                  belongs_to_stage: Quiz
+                - branch:
+                    paths:
+                      - branch_condition: lives alone
+                        steps: []
+                      - branch_condition: otherwise
+                        steps:
+                          - page_key: compania
+                            belongs_to_stage: Quiz
+                - page_key: descanso-casa
+                  belongs_to_stage: Quiz
+      - branch:
+          exit:
+            exit: { outcome: disqualified, reason: not_eligible }
+          paths:
+            - branch_condition: cannot adopt
+              steps:
+                - page_key: no-elegible
+                  exit: { outcome: disqualified, reason: not_eligible }
+      - page_key: match
+        belongs_to_stage: Result
+      - branch:
+          paths:
+            - branch_condition: wants to talk to a person
+              steps:
+                - page_key: contacto-humano
+                  exit: { outcome: handoff, reason: human_advisor }
+            - branch_condition: leaves without booking
+              steps:
+                - page_key: salida
+                  exit: { outcome: abandoned, reason: left_before_booking }
+            - branch_condition: otherwise
+              steps: []
+      - page_key: reserva
+      - page_key: gracias
+        exit: { outcome: completed }
+  - name: 'Linear kitten journey'
+    description: Existing linear journey, to check that it still works.
+    app: app
+    steps:
+      - event: 'page:viewed'
+        page_key: bienvenida
+      - event: 'page:viewed'
+        page_key: energia
+      - event: 'page:viewed'
+        page_key: gracias
 # Embeddables Hosting builds and deploys these apps on every push. `pnpm build` writes both
 # folders; see "Build output" in AGENTS.md.
 hosting:
