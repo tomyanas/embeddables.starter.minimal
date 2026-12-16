@@ -366,3 +366,62 @@ export function GraciasPage() {
     </Frame>
   )
 }
+
+export function NoElegiblePage() {
+  usePageView({ pageKey: 'no-elegible' })
+
+  return (
+    <Frame
+      eyebrow="Por ahora"
+      title="Este gatito no puede ir a tu casa todavía."
+      lede="Según lo que contaste, todavía no encaja con nuestras condiciones de adopción. Podés volver cuando cambie la situación."
+    >
+      <NextLink to="/">Volver al inicio</NextLink>
+    </Frame>
+  )
+}
+
+export function ContactoHumanoPage() {
+  usePageView({ pageKey: 'contacto-humano' })
+
+  return (
+    <Frame
+      eyebrow="Humano al habla"
+      title="Una persona te ayuda con la visita."
+      lede="Escribinos a hola@casamishi.test o dejá tu mail en la reserva y marcá que preferís hablar con alguien del equipo."
+    >
+      <NextLink to="/reserva">Ir a la reserva</NextLink>
+      <button
+        type="button"
+        className="w-fit text-sm font-medium text-[#d4653a] underline-offset-4 hover:underline"
+        onClick={() => window.location.assign('/')}
+      >
+        Volver al inicio
+      </button>
+    </Frame>
+  )
+}
+
+export function SalidaPage() {
+  usePageView({ pageKey: 'salida' })
+
+  return (
+    <Frame
+      eyebrow="Sin reserva"
+      title="Te esperamos cuando quieras volver."
+      lede="No hace falta decidir ahora. Guardamos tu match por esta sesión si volvés al quiz."
+    >
+      <NextLink to="/match">Ver mi gatito otra vez</NextLink>
+      <button
+        type="button"
+        className="w-fit text-sm font-medium text-[#d4653a] underline-offset-4 hover:underline"
+        onClick={() => {
+          clearAnswers()
+          window.location.assign('/')
+        }}
+      >
+        Empezar de nuevo
+      </button>
+    </Frame>
+  )
+}
