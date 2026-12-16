@@ -151,6 +151,97 @@ journeys:
         page_key: energia
       - event: 'page:viewed'
         page_key: gracias
+  # Review cases for heysavvy/embeddables-dashboard#356.
+  - name: 'Review 1 - everyone continues'
+    description: Two splits where nobody drops off. No drop-off may show, and Company is in two paths of one fork.
+    app: app
+    steps:
+      - page_key: bienvenida
+      - branch:
+          paths:
+            - branch_condition: wants energy questions
+              steps:
+                - page_key: energia
+            - branch_condition: otherwise
+              steps:
+                - page_key: hogar
+      - branch:
+          paths:
+            - branch_condition: lives with others
+              steps:
+                - page_key: compania
+            - branch_condition: otherwise
+              steps:
+                - page_key: compania
+                - page_key: descanso-casa
+      - page_key: match
+      - page_key: gracias
+        exit: { outcome: completed }
+  - name: 'Review 2 - fork across two stages'
+    description: One fork has a page in Start and a page in Other. Collapsing one stage must not hide the other page.
+    app: app
+    stages: [Start, Other]
+    steps:
+      - page_key: bienvenida
+        belongs_to_stage: Start
+      - page_key: energia
+        belongs_to_stage: Start
+      - branch:
+          paths:
+            - branch_condition: stays in start
+              steps:
+                - page_key: descanso-rutina
+                  belongs_to_stage: Start
+            - branch_condition: otherwise
+              steps:
+                - page_key: hogar
+                  belongs_to_stage: Other
+      - page_key: match
+        belongs_to_stage: Other
+      - page_key: reserva
+        belongs_to_stage: Other
+  - name: 'Review 3 - stage ending in an exit'
+    description: The Screening stage ends on an exit. Collapsed, it must not link to the pages after it.
+    app: app
+    stages: [Quiz, Screening, Result]
+    steps:
+      - page_key: bienvenida
+        belongs_to_stage: Quiz
+      - page_key: energia
+        belongs_to_stage: Quiz
+      - page_key: contacto-humano
+        belongs_to_stage: Screening
+      - page_key: no-elegible
+        belongs_to_stage: Screening
+        exit: { outcome: disqualified, reason: not_eligible }
+      - page_key: match
+        belongs_to_stage: Result
+      - page_key: gracias
+        belongs_to_stage: Result
+  - name: 'Review 3b - stage that only disqualifies'
+    description: The Check stage is a disqualification. Collapsed, everyone else still goes around it.
+    app: app
+    stages: [Quiz, Check, Result]
+    steps:
+      - page_key: bienvenida
+        belongs_to_stage: Quiz
+      - page_key: energia
+        belongs_to_stage: Quiz
+      - branch:
+          exit:
+            exit: { outcome: disqualified, reason: not_eligible }
+          paths:
+            - branch_condition: cannot adopt
+              steps:
+                - page_key: salida
+                  belongs_to_stage: Check
+                - page_key: no-elegible
+                  belongs_to_stage: Check
+                  exit: { outcome: disqualified, reason: not_eligible }
+      - page_key: match
+        belongs_to_stage: Result
+      - page_key: reserva
+        belongs_to_stage: Result
 # Embeddables Hosting builds and deploys these apps on every push. `pnpm build` writes both
 # folders; see "Build output" in AGENTS.md.
 hosting:
