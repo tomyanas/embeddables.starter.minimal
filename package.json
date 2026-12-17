@@ -15,9 +15,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@embeddables/analytics": "^0.4.4",
-    "@embeddables/core": "^0.6.0",
-    "@embeddables/forms": "^0.4.1",
+    "@embeddables/analytics": "^0.5.1",
+    "@embeddables/core": "^0.8.0",
+    "@embeddables/forms": "^0.7.1",
     "@tailwindcss/vite": "^4.3.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

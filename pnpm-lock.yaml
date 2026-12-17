@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@embeddables/analytics':
-        specifier: ^0.4.4
-        version: 0.4.4(@embeddables/core@0.6.0(react@19.3.1))(react@19.3.1)
+        specifier: ^0.5.1
+        version: 0.5.1(@embeddables/core@0.8.0(react@19.3.1))(react@19.3.1)
       '@embeddables/core':
-        specifier: ^0.6.0
-        version: 0.6.0(react@19.3.1)
+        specifier: ^0.8.0
+        version: 0.8.0(react@19.3.1)
       '@embeddables/forms':
-        specifier: ^0.4.1
-        version: 0.4.1(@embeddables/core@0.6.0(react@19.3.1))(react@19.3.1)
+        specifier: ^0.7.1
+        version: 0.7.1(@embeddables/core@0.8.0(react@19.3.1))(react@19.3.1)
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.3(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -238,15 +238,15 @@ packages:
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
 
-  '@embeddables/analytics@0.4.4':
-    resolution: {integrity: sha512-yRHoxdUh+zGj67rtLDvZ+iAL05Oeg0wWJLW7W8hUGPUDra+J+J5pskqsDX+YoQjr9BglwWOhl+1G0VMYMsRirg==}
+  '@embeddables/analytics@0.5.1':
+    resolution: {integrity: sha512-oXKUkfYP7/pboHCH4fpZMhkcbGM7HYyxYxKubR91h3PJRvYswhCjCvAUARD85U9HROJU/RLsMLPGtKPY2Oxp5A==}
     engines: {node: '>=20'}
     peerDependencies:
-      '@embeddables/core': '>=0.0.3'
+      '@embeddables/core': '>=0.8.0'
       react: '>=18'
 
-  '@embeddables/core@0.6.0':
-    resolution: {integrity: sha512-Ez7i8DiHyzJjxEQv175g6zxWIelHXjt+Qh7NqINfE9fX5gma1pLMnJJsr/6WIE6H4IvztKxSIrx/0G1uDGE/+w==}
+  '@embeddables/core@0.8.0':
+    resolution: {integrity: sha512-OcxrJXSv8+KAclOYBmyROhBaLQOYLUuxCMF3XRukICOE4oYze+jXMaIXnEAMmAbbCl0ALAZgPyYPlSV4R5oVGg==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -256,11 +256,11 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@embeddables/forms@0.4.1':
-    resolution: {integrity: sha512-1nLIrxkip5n8VqaCkptSsrIlAmX7Qf9hgU1PU/9IR4E+QuqXXkxlN0HAkwd1weOSvCMwW7n4L8tF3mkBjrszOw==}
+  '@embeddables/forms@0.7.1':
+    resolution: {integrity: sha512-nvfFvF880F/GW7qaMW/sZz0yxiixSdx6RM/sPWdOJAc9BSOLvPFvjlpFP5kBV6N/lR5MkGSXP1RK/l4XzIC0Rw==}
     engines: {node: '>=20'}
     peerDependencies:
-      '@embeddables/core': '>=0.2.0'
+      '@embeddables/core': '>=0.8.0'
       react: '>=18'
 
   '@emnapi/runtime@1.11.3':
@@ -1171,10 +1171,6 @@ packages:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
     engines: {node: '>=20'}
 
-  hono@4.13.13:
-    resolution: {integrity: sha512-CQ46U0ZkAGmbT/4UxdzzGJpacP2IeKgY4a5/tOI9AABbpOMfK739wfDXmv1usCk+3RkKj1hQy4/fjhiwa2xlrA==}
-    engines: {node: '>=16.9.0'}
-
   hono@4.13.23:
     resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
@@ -1913,15 +1909,15 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
 
-  '@embeddables/analytics@0.4.4(@embeddables/core@0.6.0(react@19.3.1))(react@19.3.1)':
+  '@embeddables/analytics@0.5.1(@embeddables/core@0.8.0(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@embeddables/core': 0.6.0(react@19.3.1)
+      '@embeddables/core': 0.8.0(react@19.3.1)
       hono: 4.13.23
       react: 19.3.1
       rrweb: 2.3.1
       zod: 4.6.7
 
-  '@embeddables/core@0.6.0(react@19.3.1)':
+  '@embeddables/core@0.8.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
@@ -1931,10 +1927,10 @@ snapshots:
       yaml: 2.9.1
       zod: 4.6.7
 
-  '@embeddables/forms@0.4.1(@embeddables/core@0.6.0(react@19.3.1))(react@19.3.1)':
+  '@embeddables/forms@0.7.1(@embeddables/core@0.8.0(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@embeddables/core': 0.6.0(react@19.3.1)
-      hono: 4.13.13
+      '@embeddables/core': 0.8.0(react@19.3.1)
+      hono: 4.13.23
       react: 19.3.1
 
   '@emnapi/runtime@1.11.3':
@@ -2693,8 +2689,6 @@ snapshots:
   hashery@1.5.1:
     dependencies:
       hookified: 1.15.1
-
-  hono@4.13.13: {}
 
   hono@4.13.23: {}
 
