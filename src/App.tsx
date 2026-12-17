@@ -20,7 +20,7 @@ export default function App() {
     <EmbeddablesProvider
       config={embeddablesConfig}
       modules={modules}
-      publishableKey={publishableKey}
+      publishable_key={publishableKey}
     >
       <ForcePage />
       <Routes>

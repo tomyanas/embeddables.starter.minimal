@@ -12,9 +12,9 @@ export const modules = publishableKey
   ? generatedModules
   : generatedModules.filter((module) => module.key !== 'analytics')
 
-const projectId = envString(import.meta.env.EMBEDDABLES_PROJECT_ID) ?? config.projectId
+const project_id = envString(import.meta.env.EMBEDDABLES_PROJECT_ID) ?? config.project_id
 
 export const embeddablesConfig = {
   ...config,
-  projectId,
+  project_id,
 }

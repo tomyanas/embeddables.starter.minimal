@@ -1,13 +1,13 @@
 import { schema as form_00000000_0000_4000_8000_000000000001 } from './forms/00000000-0000-4000-8000-000000000001/schema.ts';
 
 const config = {
-  "projectId": "78bf574f-57a9-4279-be2f-670c45efb42c",
+  "project_id": "78bf574f-57a9-4279-be2f-670c45efb42c",
   "forms": {
     "00000000-0000-4000-8000-000000000001": form_00000000_0000_4000_8000_000000000001
   },
   "experiments": [],
   "protocols": [],
-  "enabledModules": {
+  "enabled_modules": {
     "analytics": true,
     "experiments": false,
     "forms": true,
@@ -17,7 +17,7 @@ const config = {
     {
       "id": "bienvenida",
       "path": "/",
-      "title": "Bienvenida"
+      "title": "Bienvenida - prueba DEV-2917"
     },
     {
       "id": "energia",
